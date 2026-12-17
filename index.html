@@ -255,19 +255,19 @@
 
   <!-- Top-Right Floating Map Controls (Tile Switcher + Quick Actions) -->
   <div class="fixed top-3 right-3 z-[1000] flex flex-col items-end gap-2 max-w-[calc(100vw-24px)] pointer-events-none">
-    <!-- Map Tile Layer Switcher (4 Free No-Key High-Zoom Basemaps for Korea) -->
+    <!-- Map Tile Layer Switcher (Auto-fallback for both China & Korea networks) -->
     <div class="glass-panel pointer-events-auto rounded-2xl sm:rounded-full p-1 shadow-pill border border-slate-200/80 flex flex-wrap justify-end items-center gap-0.5 text-xs font-semibold">
-      <button id="layer-osm" onclick="switchBaseLayer('osm')" class="layer-btn px-3 py-1.5 rounded-full transition-all bg-slate-900 text-white shadow-sm">
+      <button id="layer-osm" onclick="switchBaseLayer('osm', true)" class="layer-btn px-2.5 py-1.5 rounded-full transition-all bg-slate-900 text-white shadow-sm">
         高清街景 (OSM)
       </button>
-      <button id="layer-hot" onclick="switchBaseLayer('hot')" class="layer-btn px-3 py-1.5 rounded-full transition-all text-slate-600 hover:bg-slate-100">
-        清爽路网
+      <button id="layer-osmfr" onclick="switchBaseLayer('osmfr', true)" class="layer-btn px-2.5 py-1.5 rounded-full transition-all text-slate-600 hover:bg-slate-100">
+        备用街景
       </button>
-      <button id="layer-satellite" onclick="switchBaseLayer('satellite')" class="layer-btn px-3 py-1.5 rounded-full transition-all text-slate-600 hover:bg-slate-100">
+      <button id="layer-satellite" onclick="switchBaseLayer('satellite', true)" class="layer-btn px-2.5 py-1.5 rounded-full transition-all text-slate-600 hover:bg-slate-100">
         卫星影像
       </button>
-      <button id="layer-topo" onclick="switchBaseLayer('topo')" class="layer-btn px-3 py-1.5 rounded-full transition-all text-slate-600 hover:bg-slate-100">
-        等高线地形
+      <button id="layer-street" onclick="switchBaseLayer('street', true)" class="layer-btn px-2.5 py-1.5 rounded-full transition-all text-slate-600 hover:bg-slate-100">
+        国内直连图
       </button>
     </div>
 
@@ -513,8 +513,8 @@
       korean: '제주 센터포인트 N (원노형3길 3)',
       addressKr: '제주특별자치도 제주시 원노형3길 3 (노형동)',
       coords: [33.4866, 126.4836],
-      time: '12/24–29 已订5晚（25晚行李放房内）',
-      tip: '位置绝佳！距机场打车仅 10 分钟（约 ₩6,000）；步行 3 分钟到「熟成到黑猪肉」本店、步行 8 分钟到新罗免税店，楼下就有便利店，房间带冰箱/洗衣机！最近核心公交站：노형오거리（老衡五岔路口，步行约4分钟）与 한라병원（汉拿医院）。12/25 去牛岛住一晚时大行李继续留房内，不用退房！'
+      time: '12/24–29 已订5晚（26晚行李放房内）',
+      tip: '位置绝佳！距机场打车仅 10 分钟（约 ₩6,000）；步行 3 分钟到「熟成到黑猪肉」本店、步行 8 分钟到新罗免税店，楼下就有便利店，房间带冰箱/洗衣机！最近核心公交站：노형오거리（老衡五岔路口，步行约4分钟）与 한라병원（汉拿医院）。12/26 去牛岛住一晚时大行李继续留房内，不用退房！'
     };
 
     const ITINERARY_DAYS = [
@@ -590,7 +590,7 @@
             time: '20:00-21:15',
             transit: '从东门市场坐 365/315/465 路或打车 12 分钟（约 ₩8,000）回到莲洞，地址：제주시 신대로 105，距新罗免税店仅步行 8 分钟！',
             cost: '每日 10:00–22:00 营业 · ₩1,000~5,000',
-            tip: '顺便买明晚去牛岛住一晚要用的暖宝宝、旅行分装瓶、便携牙刷/护肤小样，以及韩国大创爆火美妆小物（VT微针精华、Vaseline润唇膏等）。逛完步行回酒店！'
+            tip: '顺便买暖宝宝、旅行分装瓶、便携牙刷/护肤小样（12/26 去牛岛过夜用！），以及韩国大创爆火美妆小物（VT微针精华、Vaseline润唇膏等）。逛完步行回酒店！'
           }
         ],
         returnPlan: {
@@ -600,7 +600,7 @@
           bus: '从东门市场回莲洞大创/酒店：在「동문로터리」坐 365 / 315 / 331 / 465 路（约 20 分钟）直达「제원아파트(济原公寓)」或「신라면세점」。',
           lastBus: '大创营业到 22:00；市区公交末班车约 22:30。',
           taxi: '东门市场直接打车到大创莲洞店约 12~15 分钟，约 ₩7,000~9,000；逛完大创步行 8 分钟即回新罗/宝建路酒店。',
-          eveningPlan: '平安夜回到莲洞！今晚提前把明天去牛岛住 1 晚的「轻便过夜包」收拾好（护照原件、换洗衣物、洗漱、充电宝、暖宝宝），大行李箱直接留在莲洞酒店房间里，不用退房！'
+          eveningPlan: '平安夜回到中心点 N 酒店！明天是圣诞节，我们安排了西线山茶花+涯月日落，晚上回市区过圣诞！后天（12/26）再去牛岛住 1 晚，所以今晚不用急着打包，好好休息。'
         },
         fallbackRoadSegments: [
           [
@@ -633,6 +633,91 @@
       {
         day: 2,
         dateLabel: '12/25 圣诞节',
+        stayBadge: '🏨 住莲洞酒店',
+        title: '圣诞节西线（红山茶花 + 涯月咖啡日落 + 市区过圣诞）',
+        shortTitle: '圣诞西线',
+        color: '#EA580C',
+        bgSoft: '#FFF7ED',
+        borderSoft: '#FED7AA',
+        transport: '由南向北不走回头路！回程 202 路直达莲洞超方便',
+        budgetHint: '山茶花之丘 ₩10,000~12,000 · 12月红山茶盛花期必去！',
+        startFrom: {
+          badge: '起',
+          title: '08:30 莲洞大本营出发',
+          sub: '12 月红山茶花正值全年最美盛花期，穿浅色/米白外套超级出片！'
+        },
+        fallbackDistanceKm: 64.8,
+        fallbackDurationMin: 90,
+        stops: [
+          {
+            id: 'd2-1',
+            num: 1,
+            name: '山茶花之丘（12月盛花期）',
+            korean: '카멜리아힐',
+            coords: [33.2900, 126.3683],
+            time: '09:30-11:30',
+            transit: '08:30 从「한라병원(汉拿医院)」坐 251/252/253 路到「상창교차로」换 752-1 路（约 65 分钟）；或直接打车 35 分钟约 ₩28,000 直达门口。',
+            cost: '成人门票约 ₩10,000~12,000',
+            tip: 'Visit Jeju 官网 12 月头号推荐！亚洲最大山茶花园，6,000+ 株火红山茶花配黑色火山石墙与玻璃温室，冬季限定绝景。'
+          },
+          {
+            id: 'd2-2',
+            num: 2,
+            name: '挟才海水浴场',
+            korean: '협재해수욕장',
+            coords: [33.3943, 126.2397],
+            time: '12:15-14:30',
+            transit: '从山茶花之丘出发：建议打车 25 分钟（约 ₩20,000）直达挟才海滩，比公交倒车节省近 1 小时！',
+            cost: '免费 · 午餐推荐黑猪肉猪排或海鲜刀削面',
+            tip: '正对飞扬岛的珊瑚白沙滩，退潮时浅滩澄澈见底。'
+          },
+          {
+            id: 'd2-3',
+            num: 3,
+            name: '涯月邑汉潭海岸咖啡街',
+            korean: '애월 한담해안산책로',
+            coords: [33.4622, 126.3113],
+            time: '15:00-17:45',
+            transit: '从挟才出发：在海滩主路坐 202 路蓝色干线公交，约 20 分钟直达「한담동(汉潭洞)」下车即到海边栈道！',
+            cost: '步道免费 · 咖啡/舒芙蕾人均约 ₩12,000~18,000',
+            tip: '济州最美西海岸日落点！12 月日落约 17:30，建议 16:30 前在 Tribe 舒芙蕾 / Knotted / 海景咖啡馆占好窗边或露台位，看绝美橘子海日落！'
+          }
+        ],
+        returnPlan: {
+          mode: 'hotel',
+          fromName: '涯月汉潭海岸',
+          fromStationKr: '한담동 (汉潭洞站) / 애월리',
+          bus: '看完日落步行 5 分钟回主路「한담동」站，坐 <b>202 路蓝色干线</b>（约 40 分钟，₩1,150）直达「한라병원(汉拿医院)」或「노형오거리」，步行 10 分钟或转 1 站即回中心点 N 酒店！',
+          lastBus: '202 路班次密集（15~20 分钟一班），末班车约 21:30。',
+          taxi: '从涯月打车回莲洞非常近！仅 25~30 分钟，约 ₩18,000~23,000（约 ¥95~120）。',
+          eveningPlan: '🎄 圣诞夜在市区过超有氛围！回酒店步行 3 分钟（200米）就是「熟成到黑猪肉本店（숙성도）」（记得 16:30 在涯月先用 CatchTable 取号！），吃完逛圣诞灯饰满满的宝建路！睡前把明天（12/26）去牛岛住 1 晚的轻便过夜包收拾好，大行李留房间里！'
+        },
+        fallbackRoadSegments: [
+          [
+            BASE_CAMP.coords,
+            [33.4020, 126.3960],
+            [33.3500, 126.3650],
+            [33.2900, 126.3683],
+            [33.3480, 126.2650],
+            [33.3943, 126.2397],
+            [33.4460, 126.2860],
+            [33.4622, 126.3113]
+          ]
+        ],
+        fallbackReturnSegment: [
+          [33.4622, 126.3113],
+          [33.4720, 126.3750],
+          [33.4810, 126.4350],
+          BASE_CAMP.coords
+        ],
+        osrmLegs: [
+          [BASE_CAMP.coords, [33.2900, 126.3683], [33.3943, 126.2397], [33.4622, 126.3113]]
+        ],
+        osrmReturnLeg: [[33.4622, 126.3113], BASE_CAMP.coords]
+      },
+      {
+        day: 3,
+        dateLabel: '12/26 周六',
         stayBadge: '🏝️ 住牛岛 1 晚',
         title: '轻装上牛岛深度一日游（住牛岛海景民宿！）',
         shortTitle: '牛岛住1晚',
@@ -650,7 +735,7 @@
         fallbackDurationMin: 68,
         stops: [
           {
-            id: 'd2-1',
+            id: 'd3-1',
             num: 1,
             name: '城山浦港综合客运码头',
             korean: '성산포항종합여객터미널',
@@ -661,7 +746,7 @@
             tip: '⚠️ 12 月冬季末班船为 17:00！窗口买票前填一式两份乘船申报书。冬季大风可能停航，出发前可拨 064-782-5671 或请酒店前台确认是否开船。'
           },
           {
-            id: 'd2-2',
+            id: 'd3-2',
             num: 2,
             name: '牛岛 · 西滨白沙（珊瑚沙滩）',
             korean: '우도 서빈백사',
@@ -672,7 +757,7 @@
             tip: '罕见的红藻珊瑚白沙滩，晴天海水呈现牛奶蓝与翡翠绿分层，是牛岛最有辨识度的打卡点。'
           },
           {
-            id: 'd2-3',
+            id: 'd3-3',
             num: 3,
             name: '牛岛 · 下古水洞果冻海（午餐+冰淇淋）',
             korean: '하고수동해수욕장',
@@ -683,7 +768,7 @@
             tip: 'Visit Jeju 官网必吃打卡：在这里吃「牛岛羊栖菜海鲜炸酱面/炒码面（톳 짜장면/짬뽕）」+「牛岛花生冰淇淋」，再找一家海景咖啡馆暖暖身子！'
           },
           {
-            id: 'd2-4',
+            id: 'd3-4',
             num: 4,
             name: '牛岛峰 & 黑沙滩（东岸鲸窟）',
             korean: '우도봉 / 검멀레해변',
@@ -691,7 +776,7 @@
             time: '15:00-17:15',
             transit: '乘环岛巴士至「검멀레해변/우도봉」站，步行 15 分钟轻松登顶草坡。',
             cost: '免费开放 · 海女之家现切鲍鱼/海螺约 ₩10,000~20,000',
-            tip: '登牛头峰俯瞰整座牛岛与对岸的城山日出峰！17:00 末班船开走后，一日游游客全部离岛，你们可以独享绝美安静的圣诞日落与星空！'
+            tip: '登牛头峰俯瞰整座牛岛与对岸的城山日出峰！17:00 末班船开走后，一日游游客全部离岛，你们可以独享绝美安静的安静海岛日落与星空！'
           }
         ],
         returnPlan: {
@@ -701,7 +786,7 @@
           bus: '今晚直接住在牛岛民宿，不用赶 17:00 末班船！注意岛上大部分餐厅在 19:00~20:00 关门，建议 18:00 前在民宿附近吃晚餐（牛岛黑猪肉/海鲜锅）并在便利店买好夜宵和早餐。',
           lastBus: '牛岛环岛观光巴士约 17:00 停运，傍晚回民宿若距离远可联系民宿老板接送。',
           taxi: '牛岛岛内出租车极少，尽量提前定在「天津港/下古水洞/西滨白沙」附近的民宿，步行就能搞定晚餐和次日坐船。',
-          eveningPlan: '圣诞夜住牛岛体验感拉满！晚上在海边听浪看星星（12月夜晚很冷，注意保暖）。大行李安稳躺在莲洞酒店，明早看个日出、09:00 坐船回城山继续玩东线！'
+          eveningPlan: '周末住牛岛体验感拉满！晚上在海边听浪看星星（12月夜晚很冷，注意保暖）。大行李安稳躺在莲洞酒店，明早看个日出、09:00 坐船回城山继续玩东线！'
         },
         fallbackRoadSegments: [
           [
@@ -731,8 +816,8 @@
         osrmReturnLeg: null
       },
       {
-        day: 3,
-        dateLabel: '12/26 周六',
+        day: 4,
+        dateLabel: '12/27 周日',
         stayBadge: '🏨 住莲洞酒店',
         title: '牛岛离岛 → 城山日出峰 → 涉地可支 → 咸德果冻海',
         shortTitle: '东线回城',
@@ -750,7 +835,7 @@
         fallbackDurationMin: 76,
         stops: [
           {
-            id: 'd3-1',
+            id: 'd4-1',
             num: 1,
             name: '城山日出峰',
             korean: '성산일출봉',
@@ -761,7 +846,7 @@
             tip: '世界自然遗产！右侧付费路线登顶火山口往返约 50 分钟，上午顺光看牛岛全景超震撼；左侧免费步道可看海女之家。'
           },
           {
-            id: 'd3-2',
+            id: 'd4-2',
             num: 2,
             name: '涉地可支',
             korean: '섭지코지',
@@ -772,7 +857,7 @@
             tip: '黑色火山岩悬崖半岛与白色灯塔，逛完在城山吃一顿热乎乎的烤白带鱼或鲍鱼海鲜锅。'
           },
           {
-            id: 'd3-3',
+            id: 'd4-3',
             num: 3,
             name: '月汀里海水浴场（顺路东福里贝果）',
             korean: '월정리해수욕장',
@@ -783,7 +868,7 @@
             tip: '标志性彩色木椅与玻璃海咖啡街。想吃「伦敦贝果博物馆」可在下一站东福里顺路下车打卡（建议 CatchTable 提前排号）。'
           },
           {
-            id: 'd3-4',
+            id: 'd4-4',
             num: 4,
             name: '咸德海水浴场 & 犀牛峰',
             korean: '함덕해수욕장',
@@ -801,7 +886,7 @@
           bus: '在「함덕해수욕장」主路站坐 <b>325 路</b>（可直达新济州莲洞「제원아파트」，约 50 分钟）或 <b>101 路红色急行</b>（约 35 分钟到机场/客运站再打车 10 分钟回莲洞）。',
           lastBus: '325 路和 101 路末班车约 21:30，17:30 看完日落返程非常充裕。',
           taxi: '从咸德直接打车回莲洞大本营约 30 分钟，费用约 ₩22,000~26,000（约 ¥115~135）。',
-          eveningPlan: '18:30 左右回到莲洞酒店与大行李汇合！今晚重头戏晚餐：去莲洞本店吃「熟成到黑猪肉（숙성도 노형본관）」（记得 16:30 在咸德就用 CatchTable 线上取号！），连玩两天东线今晚好好犒劳自己。'
+          eveningPlan: '18:30 左右回到莲洞酒店与大行李汇合！18:30 回到中心点 N 酒店与大行李汇合！今晚可以在酒店周边吃 BHC 炸鸡、24小时土豆排骨汤，或逛旁边乐天玛特/易买得买济州草莓和零食，好好放松！'
         },
         fallbackRoadSegments: [
           [
@@ -834,91 +919,6 @@
           [[33.4735, 126.9338], [33.4581, 126.9425], [33.4242, 126.9311], [33.5561, 126.7959], [33.5431, 126.6692]]
         ],
         osrmReturnLeg: [[33.5431, 126.6692], BASE_CAMP.coords]
-      },
-      {
-        day: 4,
-        dateLabel: '12/27 周日',
-        stayBadge: '🏨 住莲洞酒店',
-        title: '西线冬季限定（盛放红山茶花 + 挟才 + 涯月日落）',
-        shortTitle: '西线日落',
-        color: '#EA580C',
-        bgSoft: '#FFF7ED',
-        borderSoft: '#FED7AA',
-        transport: '由南向北不走回头路！回程 202 路直达莲洞超方便',
-        budgetHint: '山茶花之丘 ₩10,000~12,000 · 12月红山茶盛花期必去！',
-        startFrom: {
-          badge: '起',
-          title: '08:30 莲洞大本营出发',
-          sub: '12 月红山茶花正值全年最美盛花期，穿浅色/米白外套超级出片！'
-        },
-        fallbackDistanceKm: 64.8,
-        fallbackDurationMin: 90,
-        stops: [
-          {
-            id: 'd4-1',
-            num: 1,
-            name: '山茶花之丘（12月盛花期）',
-            korean: '카멜리아힐',
-            coords: [33.2900, 126.3683],
-            time: '09:30-11:30',
-            transit: '08:30 从「한라병원(汉拿医院)」坐 251/252/253 路到「상창교차로」换 752-1 路（约 65 分钟）；或直接打车 35 分钟约 ₩28,000 直达门口。',
-            cost: '成人门票约 ₩10,000~12,000',
-            tip: 'Visit Jeju 官网 12 月头号推荐！亚洲最大山茶花园，6,000+ 株火红山茶花配黑色火山石墙与玻璃温室，冬季限定绝景。'
-          },
-          {
-            id: 'd4-2',
-            num: 2,
-            name: '挟才海水浴场',
-            korean: '협재해수욕장',
-            coords: [33.3943, 126.2397],
-            time: '12:15-14:30',
-            transit: '从山茶花之丘出发：建议打车 25 分钟（约 ₩20,000）直达挟才海滩，比公交倒车节省近 1 小时！',
-            cost: '免费 · 午餐推荐黑猪肉猪排或海鲜刀削面',
-            tip: '正对飞扬岛的珊瑚白沙滩，退潮时浅滩澄澈见底。'
-          },
-          {
-            id: 'd4-3',
-            num: 3,
-            name: '涯月邑汉潭海岸咖啡街',
-            korean: '애월 한담해안산책로',
-            coords: [33.4622, 126.3113],
-            time: '15:00-17:45',
-            transit: '从挟才出发：在海滩主路坐 202 路蓝色干线公交，约 20 分钟直达「한담동(汉潭洞)」下车即到海边栈道！',
-            cost: '步道免费 · 咖啡/舒芙蕾人均约 ₩12,000~18,000',
-            tip: '济州最美西海岸日落点！12 月日落约 17:30，建议 16:30 前在 Tribe 舒芙蕾 / Knotted / 海景咖啡馆占好窗边或露台位，看绝美橘子海日落！'
-          }
-        ],
-        returnPlan: {
-          mode: 'hotel',
-          fromName: '涯月汉潭海岸',
-          fromStationKr: '한담동 (汉潭洞站) / 애월리',
-          bus: '看完日落步行 5 分钟回主路「한담동」站，坐 <b>202 路蓝色干线</b>（约 40 分钟，₩1,150）直达「한라병원(汉拿医院)」或「노형오거리」，步行 10 分钟或转 1 站即回中心点 N 酒店！',
-          lastBus: '202 路班次密集（15~20 分钟一班），末班车约 21:30。',
-          taxi: '从涯月打车回莲洞非常近！仅 25~30 分钟，约 ₩18,000~23,000（约 ¥95~120）。',
-          eveningPlan: '18:00 可先在涯月吃「刀鱼馆无刺烤白带鱼」，或回莲洞吃 BHC 炸鸡/参鸡汤。顺便逛逛宝建路 OLIVE YOUNG 先把要买的东西看一圈！'
-        },
-        fallbackRoadSegments: [
-          [
-            BASE_CAMP.coords,
-            [33.4020, 126.3960],
-            [33.3500, 126.3650],
-            [33.2900, 126.3683],
-            [33.3480, 126.2650],
-            [33.3943, 126.2397],
-            [33.4460, 126.2860],
-            [33.4622, 126.3113]
-          ]
-        ],
-        fallbackReturnSegment: [
-          [33.4622, 126.3113],
-          [33.4720, 126.3750],
-          [33.4810, 126.4350],
-          BASE_CAMP.coords
-        ],
-        osrmLegs: [
-          [BASE_CAMP.coords, [33.2900, 126.3683], [33.3943, 126.2397], [33.4622, 126.3113]]
-        ],
-        osrmReturnLeg: [[33.4622, 126.3113], BASE_CAMP.coords]
       },
       {
         day: 5,
@@ -1096,7 +1096,7 @@
         name: '熟成到济州本店',
         korean: '숙성도 노형본관',
         coords: [33.4852, 126.4820],
-        tag: '莲洞 · Day 3 晚餐',
+        tag: '酒店旁200米 · Day 2 圣诞晚餐',
         tip: '距你酒店仅步行 3 分钟（200米）！厚切熟成黑猪肉天花板，建议 16:30 用 CatchTable 线上取号。'
       },
       {
@@ -1104,7 +1104,7 @@
         name: 'Cafe Delmoondo',
         korean: '카페 델문도',
         coords: [33.5437, 126.6684],
-        tag: '咸德 · Day 3 咖啡',
+        tag: '咸德 · Day 4 咖啡',
         tip: '咸德悬崖海景咖啡，伸入果冻海的一线海景露台，面包也很好吃。'
       },
       {
@@ -1112,7 +1112,7 @@
         name: '伦敦贝果博物馆济州店',
         korean: '런던베이글뮤지엄 제주',
         coords: [33.5539, 126.7155],
-        tag: '东福里 · Day 3 顺路',
+        tag: '东福里 · Day 4 顺路',
         tip: '海边网红贝果店，大葱奶酪与蒜香款必点，坐 201 路去咸德途中顺路打卡。'
       },
       {
@@ -1120,7 +1120,7 @@
         name: '刀鱼馆涯月本店',
         korean: '갈치관 제주애월본점',
         coords: [33.4638, 126.3228],
-        tag: '涯月 · Day 4 晚餐',
+        tag: '涯月 · Day 2 顺路',
         tip: '无刺烤白带鱼与辣炖带鱼套餐，肥厚鲜嫩无腥味，吃完正好坐 202 路回莲洞。'
       },
       {
@@ -1128,7 +1128,7 @@
         name: 'Tribe 舒芙蕾',
         korean: '트라이브',
         coords: [33.4619, 126.3106],
-        tag: '涯月 · Day 4 下午茶',
+        tag: '涯月 · Day 2 圣诞日落',
         tip: '日落露台橘子舒芙蕾，17:30 日落时正对西海岸绝美橘子海。'
       },
       {
@@ -1152,7 +1152,7 @@
         name: '牛岛王子花生冰淇淋',
         korean: '우도왕자이야기',
         coords: [33.5092, 126.9554],
-        tag: '牛岛 · Day 2 甜品',
+        tag: '牛岛 · Day 3 甜品',
         tip: '牛岛特产烤花生碎配浓香冰淇淋，Visit Jeju 官网推荐必吃！'
       },
       {
@@ -1176,7 +1176,7 @@
         name: '牛岛羊栖菜海鲜面 / 炸酱面（下古水洞）',
         korean: '우도 톳 짜장면 / 해물짬뽕',
         coords: [33.5128, 126.9570],
-        tag: '牛岛 · Day 2 午餐 · 官网强推',
+        tag: '牛岛 · Day 3 午餐 · 官网强推',
         tip: 'Visit Jeju 官网推荐牛岛必吃：用牛岛当地羊栖菜（톳）揉制的劲道面条，配上满满鲜活鲍鱼、海螺和青口贝，冬天吃一碗热辣海鲜炒码面浑身暖洋洋！'
       }
     ];
@@ -1195,11 +1195,15 @@
     let currentDriverCardKorean = '';
 
     const LAYER_META = {
-      osm: { label: '高清街景 (OSM)', fallback: 'hot' },
-      hot: { label: '清爽路网', fallback: 'osm' },
-      satellite: { label: '卫星影像', fallback: 'osm' },
-      topo: { label: '等高线地形', fallback: 'osm' }
+      osm: { label: '高清街景 (OSM)', fallback: 'osmfr' },
+      osmfr: { label: '备用街景', fallback: 'satellite' },
+      satellite: { label: '卫星影像', fallback: 'street' },
+      street: { label: '国内直连图', fallback: 'osm' }
     };
+    const FALLBACK_CHAIN = ['osm', 'osmfr', 'satellite', 'street'];
+    let autoFallbackUsed = 0;
+    let layerLoadTimer = null;
+    let layerLoadedAnyTile = false;
 
     const dayLayerGroups = {};
     const dayReturnGroups = {};
@@ -1219,10 +1223,34 @@
       attributionControl: true
     });
 
+    function triggerAutoFallback(failedKey) {
+      if (currentLayerKey !== failedKey) return;
+      if (autoFallbackUsed < FALLBACK_CHAIN.length - 1) {
+        autoFallbackUsed++;
+        const nextKey = (LAYER_META[failedKey] && LAYER_META[failedKey].fallback) || 'satellite';
+        switchBaseLayer(nextKey, false);
+        showToast(`「${LAYER_META[failedKey].label}」较慢，已自动切至「${LAYER_META[nextKey].label}」`);
+      } else {
+        showTileErrorBanner(failedKey);
+      }
+    }
+
+    function armLayerWatchdog(layerKey) {
+      clearTimeout(layerLoadTimer);
+      layerLoadedAnyTile = false;
+      layerLoadTimer = setTimeout(() => {
+        if (!layerLoadedAnyTile && currentLayerKey === layerKey) {
+          triggerAutoFallback(layerKey);
+        }
+      }, 4500);
+    }
+
     function createMonitoredTileLayer(url, options, layerKey) {
       const layer = L.tileLayer(url, options);
       layer.on('tileload', () => {
         if (currentLayerKey === layerKey) {
+          layerLoadedAnyTile = true;
+          clearTimeout(layerLoadTimer);
           tileErrorCount = 0;
           hideTileErrorBanner();
         }
@@ -1230,7 +1258,9 @@
       layer.on('tileerror', () => {
         if (currentLayerKey !== layerKey || tileErrorDismissed) return;
         tileErrorCount++;
-        if (tileErrorCount >= 4) {
+        if (tileErrorCount >= 3 && !layerLoadedAnyTile) {
+          triggerAutoFallback(layerKey);
+        } else if (tileErrorCount >= 6) {
           showTileErrorBanner(layerKey);
         }
       });
@@ -1243,31 +1273,32 @@
         { attribution: '&copy; OpenStreetMap contributors', maxNativeZoom: 19, maxZoom: 19 },
         'osm'
       ),
-      hot: createMonitoredTileLayer(
-        'https://tile.openstreetmap.fr/hot/{z}/{x}/{y}.png',
-        { attribution: '&copy; OpenStreetMap contributors, HOT', maxNativeZoom: 19, maxZoom: 19 },
-        'hot'
+      osmfr: createMonitoredTileLayer(
+        'https://{s}.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png',
+        { attribution: '&copy; OpenStreetMap France', maxNativeZoom: 19, maxZoom: 19 },
+        'osmfr'
       ),
       satellite: createMonitoredTileLayer(
         'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
         { attribution: 'Tiles &copy; Esri &mdash; World Imagery', maxNativeZoom: 17, maxZoom: 19 },
         'satellite'
       ),
-      topo: createMonitoredTileLayer(
-        'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',
-        { attribution: '&copy; OpenTopoMap (CC-BY-SA)', maxNativeZoom: 17, maxZoom: 19 },
-        'topo'
+      street: createMonitoredTileLayer(
+        'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
+        { attribution: 'Tiles &copy; Esri (国内直连)', maxNativeZoom: 12, maxZoom: 19 },
+        'street'
       )
     };
 
     baseLayers.osm.addTo(map);
+    armLayerWatchdog('osm');
 
     function showTileErrorBanner(failedKey) {
       const banner = document.getElementById('tile-error-banner');
       const msg = document.getElementById('tile-error-msg');
       const btn = document.getElementById('tile-error-switch-btn');
       const meta = LAYER_META[failedKey] || LAYER_META.osm;
-      const nextMeta = LAYER_META[meta.fallback] || LAYER_META.hot;
+      const nextMeta = LAYER_META[meta.fallback] || LAYER_META.satellite;
 
       msg.textContent = `「${meta.label}」瓦片加载失败，可能受网络限制`;
       btn.textContent = `切至${nextMeta.label}`;
@@ -1769,8 +1800,9 @@
     // =========================================================================
     // 6. INTERACTIVE MAP CONTROLS & FILTERING
     // =========================================================================
-    function switchBaseLayer(layerKey) {
+    function switchBaseLayer(layerKey, isManual = false) {
       if (layerKey === currentLayerKey || !baseLayers[layerKey]) return;
+      if (isManual) autoFallbackUsed = 0;
 
       map.removeLayer(baseLayers[currentLayerKey]);
       currentLayerKey = layerKey;
@@ -1778,6 +1810,7 @@
       tileErrorDismissed = false;
       hideTileErrorBanner();
       baseLayers[layerKey].addTo(map);
+      armLayerWatchdog(layerKey);
 
       document.querySelectorAll('.layer-btn').forEach(btn => {
         btn.classList.remove('bg-slate-900', 'text-white', 'shadow-sm');
@@ -1904,7 +1937,7 @@
       } else {
         const targetDay = ITINERARY_DAYS.find(d => d.day === dayKey);
         if (targetDay) {
-          const pts = [BASE_CAMP.coords, ...targetDay.stops.map(s => s.coords)];
+          const pts = targetDay.day === 4 ? [[33.4931, 126.9437], ...targetDay.stops.map(s => s.coords)] : [BASE_CAMP.coords, ...targetDay.stops.map(s => s.coords)];
           map.flyToBounds(L.latLngBounds(pts), {
             ...getMapFitPadding(),
             duration: 0.9,
@@ -2040,7 +2073,7 @@
 
               <div class="mt-2 flex flex-wrap items-center gap-1.5 text-[11px] text-slate-500">
                 <span class="bg-slate-100 text-slate-800 font-bold px-2 py-0.5 rounded-md">${escapeHtml(d.dateLabel || '')}</span>
-                <span class="${d.day === 2 ? 'bg-blue-100 text-blue-800' : 'bg-amber-50 text-amber-800'} font-semibold px-2 py-0.5 rounded-md">${escapeHtml(d.stayBadge || '')}</span>
+                <span class="${d.day === 3 ? 'bg-blue-100 text-blue-800' : 'bg-amber-50 text-amber-800'} font-semibold px-2 py-0.5 rounded-md">${escapeHtml(d.stayBadge || '')}</span>
                 <span class="bg-slate-100 px-2 py-0.5 rounded-md">${distText} · ${durText}</span>
               </div>
 
@@ -2086,7 +2119,7 @@
         </div>
 
         <!-- Dynamic Starting Point -->
-        <div onclick="${d.day === 3 ? 'map.flyTo([33.504, 126.95], 13, {duration: 0.85})' : 'flyToBaseCamp()'}" class="cursor-pointer rounded-xl px-3 py-2.5 bg-slate-50 hover:bg-slate-100 border border-slate-200/80 flex items-center gap-2.5 transition">
+        <div onclick="${d.day === 4 ? 'map.flyTo([33.504, 126.95], 13, {duration: 0.85})' : 'flyToBaseCamp()'}" class="cursor-pointer rounded-xl px-3 py-2.5 bg-slate-50 hover:bg-slate-100 border border-slate-200/80 flex items-center gap-2.5 transition">
           <div class="w-6 h-6 rounded-full bg-slate-900 text-amber-400 flex items-center justify-center text-[11px] font-bold shrink-0">${escapeHtml(d.startFrom?.badge || '起')}</div>
           <div class="min-w-0 flex-1">
             <div class="text-xs font-bold text-slate-800 leading-snug">${escapeHtml(d.startFrom?.title || '从酒店出发：济州中心点 N（老衡洞）')}</div>
@@ -2103,14 +2136,14 @@
         const safeKorean = jsAttr(stop.korean);
         const safeTitle = jsAttr(stop.name);
 
-        if (d.day === 2 && stop.num === 2) {
+        if (d.day === 3 && stop.num === 2) {
           html += `
             <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-blue-50/90 border border-dashed border-blue-300 text-[11px] font-semibold text-blue-700">
               <span>⛴️ 渡轮上岛：城山浦港 → 牛岛（15 分钟 · 需护照原件 · 12月末班17:00）</span>
             </div>
           `;
         }
-        if (d.day === 3 && stop.num === 1) {
+        if (d.day === 4 && stop.num === 1) {
           html += `
             <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-50/90 border border-dashed border-emerald-300 text-[11px] font-semibold text-emerald-700">
               <span>⛴️ 早班渡轮离岛：牛岛 → 城山浦港（约 09:00 出发 · 15 分钟）</span>
@@ -2202,7 +2235,7 @@
             </div>
 
             <div class="bg-amber-50/90 rounded-xl p-2.5 border border-amber-200/80 text-xs text-amber-950 leading-relaxed">
-              <b>🌙 ${isAirport ? '机场候机建议' : (isUdo ? '圣诞夜牛岛贴士' : '晚上回莲洞做什么')}：</b>${escapeHtml(rp.eveningPlan)}
+              <b>🌙 ${isAirport ? '机场候机建议' : (isUdo ? '牛岛过夜贴士' : '晚上回莲洞做什么')}：</b>${escapeHtml(rp.eveningPlan)}
             </div>
 
             <button onclick="openDriverCard('${isAirport ? '去济州国际机场（国际出发）' : (isUdo ? '牛岛天津港/下牛木洞港' : '回住宿大本营：新罗免税店/莲洞')}', '${isAirport ? '제주국제공항 (국제선 출발)' : (isUdo ? '우도 천진항 / 하우목동항' : '제주 센터포인트 N (원노형3길 3)')}', '기사님, 여기로 가주세요!', '${isAirport ? '3층 국제선 출발층으로 가주세요' : (isUdo ? '请根据您预订的民宿选择对应港口' : '제주특별자치도 제주시 원노형3길 3 (노형동)')}')" class="w-full py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 text-xs font-bold transition active:scale-[0.99]">
