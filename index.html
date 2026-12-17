@@ -355,7 +355,7 @@
           </div>
           <p class="text-xs text-slate-500 mt-1 flex items-center gap-1 truncate">
             <span class="inline-block w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>
-            24日11:20到 · 29日12:00飞 · 25晚住牛岛
+            24日11:20到 · 29日12:00飞 · 住中心点N
           </p>
         </div>
 
@@ -464,17 +464,17 @@
         <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-2.5">
           <div class="font-bold text-sm text-slate-900">3. 一键弹出「现场韩文大字卡」（直接给司机/店员看）</div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <button onclick="closeGuideModal(); openDriverCard('回住宿大本营（新罗免税店/莲洞）', '신라면세점 제주점 (연동)', '기사님, 여기로 가주세요!', '제주특별자치도 제주시 노연로 69')" class="text-left p-3 rounded-xl bg-white hover:bg-blue-50 border border-slate-200 transition">
-              <div class="font-bold text-slate-900">★ 回酒店：新罗免税店 / 莲洞</div>
+            <button onclick="closeGuideModal(); openDriverCard('回酒店：济州中心点 N (Centerpoint N)', '제주 센터포인트 N (원노형3길 3)', '기사님, 여기로 가주세요!', '제주특별자치도 제주시 원노형3길 3 (노형동)')" class="text-left p-3 rounded-xl bg-white hover:bg-blue-50 border border-slate-200 transition">
+              <div class="font-bold text-slate-900">★ 回酒店：济州中心点 N</div>
               <div class="text-[11px] text-slate-500 mt-0.5">신라면세점 제주점 (연동)</div>
             </button>
             <button onclick="closeGuideModal(); openDriverCard('去济州国际机场', '제주국제공항 (국제선)', '기사님, 공항 국제선 출발층으로 가주세요!', '济州国际机场 · 国际线出发层')" class="text-left p-3 rounded-xl bg-white hover:bg-blue-50 border border-slate-200 transition">
               <div class="font-bold text-slate-900">✈️ 去济州机场（国际出发）</div>
               <div class="text-[11px] text-slate-500 mt-0.5">제주국제공항 (국제선)</div>
             </button>
-            <button onclick="closeGuideModal(); openDriverCard('问公交司机：这趟车去莲洞/新罗吗？', '이 버스 연동(제원아파트) 가나요?', '请问这趟公交车到莲洞/济原公寓吗？', '公交上车前直接举给司机看即可')" class="text-left p-3 rounded-xl bg-white hover:bg-blue-50 border border-slate-200 transition">
-              <div class="font-bold text-slate-900">🚌 问司机：这车去莲洞吗？</div>
-              <div class="text-[11px] text-slate-500 mt-0.5">이 버스 연동(제원아파트) 가나요?</div>
+            <button onclick="closeGuideModal(); openDriverCard('问公交司机：这趟车去老衡五岔路口/新罗吗？', '이 버스 노형오거리 가나요?', '请问这趟公交车到老衡五岔路口(中心点N旁)吗？', '公交上车前直接举给司机看即可')" class="text-left p-3 rounded-xl bg-white hover:bg-blue-50 border border-slate-200 transition">
+              <div class="font-bold text-slate-900">🚌 问司机：这车去老衡五岔路口吗？</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">이 버스 노형오거리 가나요?</div>
             </button>
             <button onclick="closeGuideModal(); openDriverCard('点餐：不要辣 / 少放辣', '안 맵게 해주세요 / 덜 맵게 해주세요', '请帮我做不辣 / 微辣', '点海鲜锅、辣炖带鱼、炒年糕时很实用')" class="text-left p-3 rounded-xl bg-white hover:bg-blue-50 border border-slate-200 transition">
               <div class="font-bold text-slate-900">🍜 点餐：不辣 / 少辣</div>
@@ -508,13 +508,13 @@
     // =========================================================================
     const BASE_CAMP = {
       id: 'base-camp',
-      name: '住宿大本营：新罗免税店 / 宝建路 (莲洞)',
-      shortName: '莲洞酒店',
-      korean: '신라면세점 제주점 / 누웨마루거리',
-      addressKr: '제주특별자치도 제주시 노연로 69',
-      coords: [33.4859, 126.4906],
+      name: '济州中心点 N (Centerpoint N)',
+      shortName: '中心点 N 酒店',
+      korean: '제주 센터포인트 N (원노형3길 3)',
+      addressKr: '제주특별자치도 제주시 원노형3길 3 (노형동)',
+      coords: [33.4866, 126.4836],
       time: '12/24–29 已订5晚（25晚行李放房内）',
-      tip: '距机场约10-15分钟车程，新济州核心商圈。12/25 去牛岛住一晚时不用退房，大件行李继续留在房间里，只背轻便过夜包上岛！周边核心公交站：제원아파트（济原公寓站）。'
+      tip: '位置绝佳！距机场打车仅 10 分钟（约 ₩6,000）；步行 3 分钟到「熟成到黑猪肉」本店、步行 8 分钟到新罗免税店，楼下就有便利店，房间带冰箱/洗衣机！最近核心公交站：노형오거리（老衡五岔路口，步行约4分钟）与 한라병원（汉拿医院）。12/25 去牛岛住一晚时大行李继续留房内，不用退房！'
     };
 
     const ITINERARY_DAYS = [
@@ -892,7 +892,7 @@
           mode: 'hotel',
           fromName: '涯月汉潭海岸',
           fromStationKr: '한담동 (汉潭洞站) / 애월리',
-          bus: '看完日落步行 5 分钟回主路「한담동」站，坐 <b>202 路蓝色干线</b>（约 40 分钟，₩1,150）直达「한라병원(汉拿医院)」或「노형오거리」，步行 10 分钟或转 1 站即回新罗免税店！',
+          bus: '看完日落步行 5 分钟回主路「한담동」站，坐 <b>202 路蓝色干线</b>（约 40 分钟，₩1,150）直达「한라병원(汉拿医院)」或「노형오거리」，步行 10 分钟或转 1 站即回中心点 N 酒店！',
           lastBus: '202 路班次密集（15~20 分钟一班），末班车约 21:30。',
           taxi: '从涯月打车回莲洞非常近！仅 25~30 分钟，约 ₩18,000~23,000（约 ¥95~120）。',
           eveningPlan: '18:00 可先在涯月吃「刀鱼馆无刺烤白带鱼」，或回莲洞吃 BHC 炸鸡/参鸡汤。顺便逛逛宝建路 OLIVE YOUNG 先把要买的东西看一圈！'
@@ -978,7 +978,7 @@
             name: '新罗免税店济州店（⚠️ 19:00 关门！）',
             korean: '신라면세점 제주점',
             coords: [33.4859, 126.4906],
-            markerCoords: [33.4871, 126.4932],
+            
             time: '16:00-18:50',
             transit: '14:45 在偶来市场旁「중앙로터리」坐 181 路急行（约 55 分钟）或打车回莲洞，16:00 前直奔新罗免税店！',
             cost: '营业 10:00–19:00 · 带护照原件 + 明天航班号',
@@ -1000,9 +1000,9 @@
           mode: 'hotel',
           fromName: '西归浦 → 莲洞 → 酒店打包',
           fromStationKr: '중앙로터리 (中央环岛站)',
-          bus: '下午从偶来市场回新罗免税店：步行 4 分钟到「중앙로터리」坐 <b>181 路红色急行巴士</b>（约 55 分钟，₩3,000）最快！晚上从大创总店回酒店直接打车 10 分钟（约 ₩7,000）。',
+          bus: '下午从偶来市场回中心点 N 酒店：步行 4 分钟到「중앙로터리」坐 <b>181 路红色急行巴士</b>（约 55 分钟，₩3,000）最快！晚上从大创总店回酒店直接打车 10 分钟（约 ₩7,000）。',
           lastBus: '新罗免税店 19:00 关门；大创 22:00 关门；181 路末班约 21:00。',
-          taxi: '若从西归浦直接打车回新罗免税店约 50 分钟，约 ₩40,000~46,000。',
+          taxi: '若从西归浦直接打车回中心点 N 酒店约 50 分钟，约 ₩40,000~46,000。',
           eveningPlan: '今晚回到酒店是关键打包夜！① 所有纸质退税单装进一个信封夹在护照里；② 超过 100ml 的护肤品/酒/橘子酱全部放进托运箱；③ 提前把箱子打包称重，定好明早 07:30 闹钟！'
         },
         fallbackRoadSegments: [
@@ -1097,7 +1097,7 @@
         korean: '숙성도 노형본관',
         coords: [33.4852, 126.4820],
         tag: '莲洞 · Day 3 晚餐',
-        tip: '厚切熟成黑猪肉天花板，建议 16:30 在咸德返程前用 CatchTable 线上取号。'
+        tip: '距你酒店仅步行 3 分钟（200米）！厚切熟成黑猪肉天花板，建议 16:30 用 CatchTable 线上取号。'
       },
       {
         id: 'food-3',
@@ -1474,7 +1474,7 @@
         zIndexOffset: 1000
       }).addTo(map);
 
-      baseCampMarker.bindTooltip('★ 住宿大本营 · 新罗免税店/宝建路', {
+      baseCampMarker.bindTooltip('★ 济州中心点 N（我的酒店）', {
         direction: 'top',
         offset: [0, -18],
         className: 'jeju-tooltip'
@@ -2006,14 +2006,14 @@
                   <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
                 </div>
                 <div class="min-w-0">
-                  <div class="text-xs font-bold truncate">住宿大本营 · 新罗免税店 & 宝建路</div>
-                  <div class="text-[11px] text-slate-300 truncate">核心公交站：제원아파트（济原公寓）</div>
+                  <div class="text-xs font-bold truncate">济州中心点 N（Centerpoint N）</div>
+                  <div class="text-[11px] text-slate-300 truncate">地址：원노형3길 3 · 近老衡五岔路口</div>
                 </div>
               </div>
               <span class="text-[11px] font-semibold bg-white/15 px-2 py-1 rounded-lg shrink-0">定位</span>
             </div>
             <div class="flex items-center gap-1.5 pt-1 border-t border-white/10">
-              <button onclick="openDriverCard('回住宿大本营（新罗免税店/莲洞）', '신라면세점 제주점 (연동)', '기사님, 여기로 가주세요!', '제주특별자치도 제주시 노연로 69')" class="flex-1 text-[11px] font-bold bg-amber-400 hover:bg-amber-300 text-slate-950 rounded-lg py-1.5 transition">
+              <button onclick="openDriverCard('回酒店：济州中心点 N (Centerpoint N)', '제주 센터포인트 N (원노형3길 3)', '기사님, 여기로 가주세요!', '제주특별자치도 제주시 원노형3길 3 (노형동)')" class="flex-1 text-[11px] font-bold bg-amber-400 hover:bg-amber-300 text-slate-950 rounded-lg py-1.5 transition">
                 🚖 给司机看回酒店大字卡
               </button>
               <button onclick="openGuideModal()" class="flex-1 text-[11px] font-semibold bg-white/15 hover:bg-white/25 text-white rounded-lg py-1.5 transition">
@@ -2089,8 +2089,8 @@
         <div onclick="${d.day === 3 ? 'map.flyTo([33.504, 126.95], 13, {duration: 0.85})' : 'flyToBaseCamp()'}" class="cursor-pointer rounded-xl px-3 py-2.5 bg-slate-50 hover:bg-slate-100 border border-slate-200/80 flex items-center gap-2.5 transition">
           <div class="w-6 h-6 rounded-full bg-slate-900 text-amber-400 flex items-center justify-center text-[11px] font-bold shrink-0">${escapeHtml(d.startFrom?.badge || '起')}</div>
           <div class="min-w-0 flex-1">
-            <div class="text-xs font-bold text-slate-800 leading-snug">${escapeHtml(d.startFrom?.title || '大本营出发：新罗免税店 / 宝建路（莲洞）')}</div>
-            <div class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(d.startFrom?.sub || '附近公交大站：제원아파트（济原公寓）')}</div>
+            <div class="text-xs font-bold text-slate-800 leading-snug">${escapeHtml(d.startFrom?.title || '从酒店出发：济州中心点 N（老衡洞）')}</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(d.startFrom?.sub || '最近大站：노형오거리（老衡五岔路口）')}</div>
           </div>
         </div>
 
@@ -2205,8 +2205,8 @@
               <b>🌙 ${isAirport ? '机场候机建议' : (isUdo ? '圣诞夜牛岛贴士' : '晚上回莲洞做什么')}：</b>${escapeHtml(rp.eveningPlan)}
             </div>
 
-            <button onclick="openDriverCard('${isAirport ? '去济州国际机场（国际出发）' : (isUdo ? '牛岛天津港/下牛木洞港' : '回住宿大本营：新罗免税店/莲洞')}', '${isAirport ? '제주국제공항 (국제선 출발)' : (isUdo ? '우도 천진항 / 하우목동항' : '신라면세점 제주점 (연동)')}', '기사님, 여기로 가주세요!', '${isAirport ? '3층 국제선 출발층으로 가주세요' : (isUdo ? '请根据您预订的民宿选择对应港口' : '제주특별자치도 제주시 노연로 69')}')" class="w-full py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 text-xs font-bold transition active:scale-[0.99]">
-              🚖 一键打开「${isAirport ? '去济州机场' : (isUdo ? '牛岛港口' : '回新罗/莲洞酒店')}」韩文大字卡
+            <button onclick="openDriverCard('${isAirport ? '去济州国际机场（国际出发）' : (isUdo ? '牛岛天津港/下牛木洞港' : '回住宿大本营：新罗免税店/莲洞')}', '${isAirport ? '제주국제공항 (국제선 출발)' : (isUdo ? '우도 천진항 / 하우목동항' : '제주 센터포인트 N (원노형3길 3)')}', '기사님, 여기로 가주세요!', '${isAirport ? '3층 국제선 출발층으로 가주세요' : (isUdo ? '请根据您预订的民宿选择对应港口' : '제주특별자치도 제주시 원노형3길 3 (노형동)')}')" class="w-full py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 text-xs font-bold transition active:scale-[0.99]">
+              🚖 一键打开「${isAirport ? '去济州机场' : (isUdo ? '牛岛港口' : '回中心点 N 酒店')}」韩文大字卡
             </button>
           </div>
         `;
