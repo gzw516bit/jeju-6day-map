@@ -169,6 +169,25 @@
       transform: scale(1.18);
     }
 
+    /* Bus Stop Marker */
+    .bus-pin {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
+      border: 2px solid #ffffff;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 9px rgba(15, 118, 110, 0.38);
+      transition: transform 0.2s ease;
+    }
+
+    .bus-pin:hover {
+      transform: scale(1.2);
+    }
+
     /* Ferry Badge Marker */
     .ferry-badge {
       background: rgba(255, 255, 255, 0.96);
@@ -296,6 +315,11 @@
       <button id="btn-return-toggle" onclick="toggleReturnLines()" class="glass-panel hover:bg-white text-indigo-700 bg-indigo-50/90 ring-1 ring-indigo-300 text-xs font-semibold px-3 py-2 rounded-full shadow-pill border border-slate-200/80 flex items-center gap-1.5 transition active:scale-95">
         <svg class="w-3.5 h-3.5 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 15 3 9m0 0 6-6M3 9h12a6 6 0 0 1 0 12h-3"/></svg>
         <span id="return-toggle-label">返程虚线: 开</span>
+      </button>
+      <button id="btn-bus-toggle" onclick="toggleBusLayer()" class="glass-panel hover:bg-white text-teal-800 bg-teal-50/95 ring-1 ring-teal-400 text-xs font-semibold px-3 py-2 rounded-full shadow-pill border border-slate-200/80 flex items-center gap-1.5 transition active:scale-95">
+        <svg class="w-3.5 h-3.5 text-teal-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 0 1-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 0 0-3.213-9.193 2.056 2.056 0 0 0-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 0 0-10.026 0 1.106 1.106 0 0 0-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"/></svg>
+        <span id="bus-toggle-label">公交站点: 开</span>
+        <span class="bg-teal-100 text-teal-800 text-[10px] font-bold px-1.5 py-0.2 rounded-full">17</span>
       </button>
       <button id="btn-food-toggle" onclick="toggleFoodLayer()" class="glass-panel hover:bg-white text-slate-700 text-xs font-semibold px-3 py-2 rounded-full shadow-pill border border-slate-200/80 flex items-center gap-1.5 transition active:scale-95">
         <svg class="w-3.5 h-3.5 text-orange-500" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8.25v-1.5m0 1.5c-1.355 0-2.697.056-4.024.166C6.845 8.51 6 9.473 6 10.608v2.513m6-4.871c1.355 0 2.697.056 4.024.166C17.155 8.51 18 9.473 18 10.608v2.513M15 8.25v-1.5m-6 1.5v-1.5m12 9.75-1.5.75a3.354 3.354 0 0 1-3 0 3.354 3.354 0 0 0-3 0 3.354 3.354 0 0 1-3 0 3.354 3.354 0 0 0-3 0 3.354 3.354 0 0 1-3 0L3 16.5m15-3.379a48.474 48.474 0 0 0-6-.371c-2.032 0-4.034.126-6 .371m12 0c.39.049.777.102 1.163.16 1.07.16 1.837 1.094 1.837 2.175v5.169c0 .621-.504 1.125-1.125 1.125H4.125A1.125 1.125 0 0 1 3 20.625v-5.17c0-1.08.768-2.014 1.837-2.174A47.78 47.78 0 0 1 6 13.12"/></svg>
@@ -1181,12 +1205,169 @@
       }
     ];
 
+    const BUS_STOPS = [
+      {
+        id: 'bus-1',
+        name: '老衡五岔路口站（酒店最近大站）',
+        korean: '노형오거리',
+        coords: [33.48666, 126.48057],
+        tag: '大本营 · 酒店步行3分钟',
+        lines: '202 / 251 / 252 / 253 / 315 / 365 / 465',
+        tip: '离「济州中心点 N」最近的超核心换乘站！Day 2 坐 251/252 去西线山茶花、坐 202 路从涯月返程下车步行 3 分钟即回酒店！'
+      },
+      {
+        id: 'bus-2',
+        name: '汉拿医院站（急行/机场大巴大站）',
+        korean: '한라병원',
+        coords: [33.49021, 126.48501],
+        tag: '大本营 · 酒店步行5分钟',
+        lines: '181急行 / 202 / 251 / 252 / 315 / 365',
+        tip: 'Day 5 下午从西归浦坐 181 路红色急行返程可在此下车，步行 5 分钟回酒店或新罗免税店！'
+      },
+      {
+        id: 'bus-3',
+        name: '济原公寓站（莲洞商圈核心站）',
+        korean: '제원아파트',
+        coords: [33.48753, 126.48989],
+        tag: '莲洞 · 酒店步行7分钟',
+        lines: '315 / 325 / 331 / 365 / 444 / 465',
+        tip: '就在新罗免税店与宝建路旁！Day 1 去梨湖/东门市场、Day 4 咸德坐 325 路直达回程都停这一站。'
+      },
+      {
+        id: 'bus-4',
+        name: '济州国际机场巴士总站（1楼门外）',
+        korean: '제주국제공항 정류장',
+        coords: [33.50590, 126.49590],
+        tag: 'Day 3/5/6 · 急行与600路始发',
+        lines: '111急行(去城山牛岛) / 101急行 / 181急行 / 600机场大巴',
+        tip: '1 号门外坐 111 路红色急行直达城山浦港（去牛岛）；5 号门外坐 600 路机场大巴直达中文区与西归浦！'
+      },
+      {
+        id: 'bus-5',
+        name: '梨湖海滩站',
+        korean: '이호테우해수욕장',
+        coords: [33.49633, 126.45539],
+        tag: 'Day 1 · 小马灯塔下车点',
+        lines: '315 / 331 / 365 / 444',
+        tip: '下车步行约 6 分钟到海边红白小马灯塔；去下一站彩虹公路可坐 444 路或打车 5 分钟。'
+      },
+      {
+        id: 'bus-6',
+        name: '东门环岛站（东门市场旁）',
+        korean: '동문로터리',
+        coords: [33.51302, 126.52806],
+        tag: 'Day 1 · 东门夜市返程站',
+        lines: '365 / 315 / 331 / 465 / 444',
+        tip: '逛完东门市场 8 号门夜市，在这里坐 365 / 315 / 465 路约 20 分钟直达莲洞大创和中心点 N 酒店！'
+      },
+      {
+        id: 'bus-7',
+        name: '上仓交叉路换乘站',
+        korean: '상창교차로',
+        coords: [33.28289, 126.35923],
+        tag: 'Day 2 · 山茶花之丘换乘点',
+        lines: '251 / 252 / 253 换乘 752-1',
+        tip: '公交去山茶花之丘时在此换乘 752-1 路（或直接从这里打车 5 分钟起步价直达园区门口）。'
+      },
+      {
+        id: 'bus-8',
+        name: '挟才海水浴场站',
+        korean: '협재해수욕장',
+        coords: [33.39423, 126.24082],
+        tag: 'Day 2 · 西线202路直达涯月',
+        lines: '202 干线',
+        tip: '逛完挟才白沙滩，在这里坐 202 路往北约 20 分钟直达涯月汉潭洞看圣诞日落！'
+      },
+      {
+        id: 'bus-9',
+        name: '涯月汉潭洞站（看日落返程站）',
+        korean: '한담동',
+        coords: [33.46243, 126.31278],
+        tag: 'Day 2 · 涯月直达回酒店',
+        lines: '202 干线（约15-20分钟一班，末班约21:30）',
+        tip: '看完 17:30 橘子海日落，步行 5 分钟回到主路这一站，坐 202 路 40 分钟直达「老衡五岔路口」回酒店！'
+      },
+      {
+        id: 'bus-10',
+        name: '城山浦港综合客运码头站',
+        korean: '성산포항종합여객터미널',
+        coords: [33.47295, 126.93467],
+        tag: 'Day 3 · 111路终点/上牛岛',
+        lines: '111 红色急行 / 201 / 211 / 212',
+        tip: '111 路红色急行直达码头门口！下车带护照填申报书买往返船票登牛岛（12 月末班船 17:00）。'
+      },
+      {
+        id: 'bus-11',
+        name: '牛岛天津港（环岛巴士总站）',
+        korean: '우도 천진항',
+        coords: [33.49310, 126.94370],
+        tag: 'Day 3/4 · 牛岛环岛巴士起点',
+        lines: '牛岛红色环岛观光巴士（₩8,000 当日无限次）',
+        tip: '下船即见环岛巴士售票亭！Day 4 早 09:00 也是从这里（或下牛木洞港）坐渡轮回城山浦港。'
+      },
+      {
+        id: 'bus-12',
+        name: '城山日出峰入口站',
+        korean: '성산일출봉입구',
+        coords: [33.45889, 126.94082],
+        tag: 'Day 4 · 城山日出峰公交站',
+        lines: '111急行 / 112急行 / 201 干线',
+        tip: 'Day 4 上午离岛后坐 201 路或打车 5 分钟到达；之后可打车去涉地可支，或坐 201 路一路向北玩月汀里和咸德。'
+      },
+      {
+        id: 'bus-13',
+        name: '月汀里海水浴场站',
+        korean: '월정리해수욕장',
+        coords: [33.55530, 126.79450],
+        tag: 'Day 4 · 东北海岸201路站',
+        lines: '201 干线',
+        tip: '沿 201 路往西坐可顺路在「东福里（동복리）」下车吃伦敦贝果，再继续坐到咸德海滩！'
+      },
+      {
+        id: 'bus-14',
+        name: '咸德海水浴场站（东线返程大站）',
+        korean: '함덕해수욕장',
+        coords: [33.54319, 126.66988],
+        tag: 'Day 4 · 325/101路回市区',
+        lines: '325（直达莲洞）/ 101急行 / 201',
+        tip: 'Day 4 看完咸德日落，在这里坐 325 路直达莲洞（约 50 分钟）或 101 路急行回市区（末班约 21:30）！'
+      },
+      {
+        id: 'bus-15',
+        name: '济州国际会议中心站 (ICC)',
+        korean: '제주국제컨벤션센터',
+        coords: [33.24350, 126.42489],
+        tag: 'Day 5 · 600路大巴下车点',
+        lines: '600 机场豪华大巴（中文报站，₩4,500）',
+        tip: 'Day 5 早上坐 600 路到这里下车，步行 6 分钟即达「大浦海岸柱状节理带」！'
+      },
+      {
+        id: 'bus-16',
+        name: '西归浦中央环岛站（偶来市场旁）',
+        korean: '중앙로터리',
+        coords: [33.25297, 126.56135],
+        tag: 'Day 5 · 181急行快速回新罗',
+        lines: '181 红色急行（55分钟最快）/ 281 / 201',
+        tip: '距偶来市场步行 4 分钟！Day 5 下午 14:45 在这里坐 181 路红色急行，约 55 分钟直达汉拿医院，16:00 前赶到新罗免税店！'
+      },
+      {
+        id: 'bus-17',
+        name: '西归浦 KAL 酒店站（600路始发）',
+        korean: '서귀포KAL호텔',
+        coords: [33.24694, 126.58149],
+        tag: 'Day 5 · 备选600路大巴返程',
+        lines: '600 机场豪华大巴（一人一座，₩5,500）',
+        tip: '如果拎了很多伴手礼想舒服坐大巴睡觉回新济州，从偶来市场打车 5 分钟到这里坐 600 路始发车！'
+      }
+    ];
+
     // =========================================================================
     // 2. APPLICATION STATE & MAP INITIALIZATION (FREE NO-KEY BASEMAPS)
     // =========================================================================
     let activeDay = 'all'; // 'all' or 1..6
     let activeStopId = null;
     let foodVisible = false;
+    let busVisible = true;
     let returnLinesVisible = true;
     let sidebarOpen = true;
     let currentLayerKey = 'osm';
@@ -1212,6 +1393,7 @@
     const markerRegistry = {};
     const osrmCache = {};
     let foodLayerGroup = null;
+    let busLayerGroup = null;
     let baseCampMarker = null;
 
     const map = L.map('map', {
@@ -1691,6 +1873,51 @@
       });
     }
 
+    function initBusLayer() {
+      busLayerGroup = L.layerGroup();
+      const busIcon = L.divIcon({
+        className: 'custom-bus-icon',
+        html: `
+          <div class="bus-pin">
+            <svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 0 1-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 0 0-3.213-9.193 2.056 2.056 0 0 0-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 0 0-10.026 0 1.106 1.106 0 0 0-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"/>
+            </svg>
+          </div>
+        `,
+        iconSize: [26, 26],
+        iconAnchor: [13, 13],
+        popupAnchor: [0, -14]
+      });
+
+      BUS_STOPS.forEach(stop => {
+        const marker = L.marker(stop.coords, {
+          icon: busIcon,
+          zIndexOffset: 550
+        }).addTo(busLayerGroup);
+
+        marker.bindTooltip(`🚌 ${stop.name} (${stop.korean})`, {
+          direction: 'top',
+          offset: [0, -12],
+          className: 'jeju-tooltip'
+        });
+
+        marker.bindPopup(buildPopupHTML({
+          badgeText: `🚌 公交站 · ${stop.tag}`,
+          badgeColor: '#0d9488',
+          title: stop.name,
+          korean: stop.korean,
+          time: '',
+          transit: `经停线路：${stop.lines}`,
+          tip: stop.tip,
+          coords: stop.coords
+        }));
+
+        markerRegistry[stop.id] = marker;
+      });
+
+      if (busVisible) busLayerGroup.addTo(map);
+    }
+
     // =========================================================================
     // 5. LIVE OSRM HIGHWAY GEOMETRY UPGRADE (OUTBOUND + RETURN)
     // =========================================================================
@@ -1852,6 +2079,25 @@
         label.textContent = '返程虚线: 关';
       }
       syncReturnLayersVisibility();
+    }
+
+    function toggleBusLayer() {
+      busVisible = !busVisible;
+      const btn = document.getElementById('btn-bus-toggle');
+      const label = document.getElementById('bus-toggle-label');
+
+      if (busVisible) {
+        busLayerGroup.addTo(map);
+        btn.classList.add('text-teal-800', 'bg-teal-50/95', 'ring-1', 'ring-teal-400');
+        btn.classList.remove('text-slate-700');
+        label.textContent = '公交站点: 开';
+        showToast('已显示 17 个核心公交站点（点蓝绿色巴士图标看线路）');
+      } else {
+        map.removeLayer(busLayerGroup);
+        btn.classList.remove('text-teal-800', 'bg-teal-50/95', 'ring-1', 'ring-teal-400');
+        btn.classList.add('text-slate-700');
+        label.textContent = '公交站点: 关';
+      }
     }
 
     function toggleFoodLayer() {
@@ -2254,6 +2500,7 @@
     createBaseCampMarker();
     initDayLayers();
     initFoodLayer();
+    initBusLayer();
     renderDayPills();
     renderSidebarContent();
 
